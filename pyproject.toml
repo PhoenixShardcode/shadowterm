@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shadowterm"
+dynamic = ["version"]
+description = "Terminal-based Linux monitoring and threat-intelligence workstation"
+requires-python = ">=3.10"
+dependencies = [
+    "tomli>=2.0; python_version < '3.11'",   # TOML parser backport (Linux Mint 21 ships Python 3.10)
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+shadowterm = "shadowterm.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "shadowterm.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["shadowterm*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
