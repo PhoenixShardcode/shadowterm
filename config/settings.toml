@@ -1,0 +1,13 @@
+# ShadowTerm default configuration.
+# Search order: --config FILE, $SHADOWTERM_CONFIG, ~/.config/shadowterm/settings.toml, ./config/settings.toml
+[general]
+refresh_seconds = 2.0   # dashboard refresh interval, 0.5 - 60
+log_level = "INFO"      # DEBUG, INFO, WARNING, ERROR
+
+[netwatch]
+enabled = true          # set false to disable network interface monitoring
+interface = ""          # default interface (empty = auto-select active non-loopback)
+allowed_interfaces = [] # optional allowlist of authorised interfaces, e.g. ["wlan0", "eth0"]
+
+[database]
+path = ""               # optional custom SQLite path (empty = ~/.local/state/shadowterm/shadowterm.db)
